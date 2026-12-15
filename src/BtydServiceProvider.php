@@ -33,7 +33,7 @@ class BtydServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/config.php', 'btyd');
 
-        $this->app->singleton('btyd', fn (): Btyd => new Btyd());
-        $this->app->singleton(Btyd::class, fn (): Btyd => new Btyd());
+        $this->app->singleton('btyd', fn (): Btyd => new Btyd);
+        $this->app->singleton(Btyd::class, fn (): Btyd => new Btyd);
     }
 }

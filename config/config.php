@@ -7,8 +7,6 @@ return [
 
     'horizon_months' => env('BTYD_HORIZON_MONTHS', 12),
 
-    'discount_rate' => env('BTYD_DISCOUNT_RATE', 0.1),
-
     'bgnbd_initial' => [
         'r'     => 0.5,
         'alpha' => 1.0,

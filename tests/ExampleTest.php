@@ -81,7 +81,7 @@ it('parses string dates correctly', function (): void {
 // -------------------------------------------------------
 
 it('loads named params from array correctly', function (): void {
-    $btyd = new Btyd();
+    $btyd = new Btyd;
     $btyd->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43]);
     $btyd->setGgParams(['p' => 6.25, 'q' => 3.74, 'v' => 15.44]);
 
@@ -92,7 +92,7 @@ it('loads named params from array correctly', function (): void {
 });
 
 it('normalises positional arrays into named params', function (): void {
-    $btyd = new Btyd();
+    $btyd = new Btyd;
     $btyd->setBgnbdParams([0.24, 4.41, 0.79, 2.43]);
     $btyd->setGgParams([6.25, 3.74, 15.44]);
 
@@ -103,7 +103,7 @@ it('normalises positional arrays into named params', function (): void {
 });
 
 it('is not ready when params are missing', function (): void {
-    $btyd = new Btyd();
+    $btyd = new Btyd;
 
     expect($btyd->isReady())->toBeFalse()
         ->and($btyd->isBgnbdReady())->toBeFalse();
@@ -158,7 +158,7 @@ it('loads params from the database into the Btyd instance', function (): void {
     BtydParam::store('bgnbd', ['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43]);
     BtydParam::store('gamma_gamma', ['p' => 6.25, 'q' => 3.74, 'v' => 15.44]);
 
-    $btyd = (new Btyd())->loadFromDb();
+    $btyd = (new Btyd)->loadFromDb();
 
     expect($btyd->isReady())->toBeTrue()
         ->and($btyd->getBgnbdParams()['r'])->toBe(0.24)
@@ -166,7 +166,7 @@ it('loads params from the database into the Btyd instance', function (): void {
 });
 
 it('stays not ready when database has no params', function (): void {
-    $btyd = (new Btyd())->loadFromDb();
+    $btyd = (new Btyd)->loadFromDb();
 
     expect($btyd->isReady())->toBeFalse();
 });
@@ -176,7 +176,7 @@ it('stays not ready when database has no params', function (): void {
 // -------------------------------------------------------
 
 it('predicts more transactions for a recently active customer', function (): void {
-    $btyd = (new Btyd())
+    $btyd = (new Btyd)
         ->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43])
         ->setGgParams(['p' => 6.25, 'q' => 3.74, 'v' => 15.44]);
 
@@ -190,7 +190,7 @@ it('predicts more transactions for a recently active customer', function (): voi
 });
 
 it('scales expected transactions proportionally with horizon', function (): void {
-    $btyd = (new Btyd())
+    $btyd = (new Btyd)
         ->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43])
         ->setGgParams(['p' => 6.25, 'q' => 3.74, 'v' => 15.44]);
 
@@ -203,7 +203,7 @@ it('scales expected transactions proportionally with horizon', function (): void
 });
 
 it('returns non-negative CLV', function (): void {
-    $btyd = (new Btyd())
+    $btyd = (new Btyd)
         ->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43])
         ->setGgParams(['p' => 6.25, 'q' => 3.74, 'v' => 15.44]);
 
@@ -213,14 +213,14 @@ it('returns non-negative CLV', function (): void {
 });
 
 it('throws when expected transactions called without bgnbd params', function (): void {
-    $btyd = new Btyd();
+    $btyd = new Btyd;
 
     expect(fn () => $btyd->expectedTransactions(['frequency' => 1, 'recency' => 100.0, 'T' => 200.0, 'monetary' => 500.0]))
         ->toThrow(InvalidArgumentException::class);
 });
 
 it('throws when expected monetary called without gamma-gamma params', function (): void {
-    $btyd = (new Btyd())->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43]);
+    $btyd = (new Btyd)->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43]);
 
     expect(fn () => $btyd->expectedMonetary(['frequency' => 2, 'monetary' => 5000.0]))
         ->toThrow(InvalidArgumentException::class);
@@ -231,7 +231,7 @@ it('throws when expected monetary called without gamma-gamma params', function (
 // -------------------------------------------------------
 
 it('gives higher p_alive to frequent recent buyers', function (): void {
-    $btyd = (new Btyd())
+    $btyd = (new Btyd)
         ->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43]);
 
     $loyal = ['frequency' => 8, 'recency' => 350.0, 'T' => 365.0];
@@ -241,7 +241,7 @@ it('gives higher p_alive to frequent recent buyers', function (): void {
 });
 
 it('returns p_alive between 0 and 1', function (): void {
-    $btyd = (new Btyd())
+    $btyd = (new Btyd)
         ->setBgnbdParams(['r' => 0.24, 'alpha' => 4.41, 'a' => 0.79, 'b' => 2.43]);
 
     $summary = ['frequency' => 3, 'recency' => 180.0, 'T' => 365.0];
@@ -264,7 +264,7 @@ it('fits bgnbd params that produce positive values', function (): void {
         ['frequency' => 2, 'recency' => 200.0, 'T' => 300.0, 'monetary' => 4500.0],
     ];
 
-    $btyd = new Btyd();
+    $btyd = new Btyd;
     $params = $btyd->fitBgNbd($summaries, null, false);
 
     expect($params['r'])->toBeGreaterThan(0.0)
@@ -282,7 +282,7 @@ it('fits gamma-gamma params that produce positive values', function (): void {
         ['frequency' => 4, 'monetary' => 6000.0],
     ];
 
-    $btyd = new Btyd();
+    $btyd = new Btyd;
     $params = $btyd->fitGammaGamma($summaries, null, false);
 
     expect($params['p'])->toBeGreaterThan(0.0)
@@ -299,7 +299,7 @@ it('persists fitted params to database with fitted_at set', function (): void {
         ['frequency' => 2, 'recency' => 200.0, 'T' => 300.0, 'monetary' => 4500.0],
     ];
 
-    $btyd = new Btyd();
+    $btyd = new Btyd;
     $btyd->fitBgNbd($summaries, null, true);
     $btyd->fitGammaGamma($summaries, null, true);
 
@@ -314,7 +314,7 @@ it('rejects bgnbd fit with fewer customers than minimum', function (): void {
         ['frequency' => 2, 'recency' => 100.0, 'T' => 200.0, 'monetary' => 500.0],
     ];
 
-    expect(fn () => (new Btyd())->fitBgNbd($summaries))->toThrow(InvalidArgumentException::class);
+    expect(fn () => (new Btyd)->fitBgNbd($summaries))->toThrow(InvalidArgumentException::class);
 });
 
 it('rejects gamma-gamma fit when no customers have repeat purchases', function (): void {
@@ -323,7 +323,7 @@ it('rejects gamma-gamma fit when no customers have repeat purchases', function (
         ['frequency' => 0, 'monetary' => 2000.0],
     ];
 
-    expect(fn () => (new Btyd())->fitGammaGamma($summaries))->toThrow(InvalidArgumentException::class);
+    expect(fn () => (new Btyd)->fitGammaGamma($summaries))->toThrow(InvalidArgumentException::class);
 });
 
 // -------------------------------------------------------
@@ -339,11 +339,11 @@ it('can fit params, load from db, and produce a clv prediction', function (): vo
         ['frequency' => 2, 'recency' => 200.0, 'T' => 300.0, 'monetary' => 4500.0],
     ];
 
-    $fitter = new Btyd();
+    $fitter = new Btyd;
     $fitter->fitBgNbd($summaries);
     $fitter->fitGammaGamma($summaries);
 
-    $predictor = (new Btyd())->loadFromDb();
+    $predictor = (new Btyd)->loadFromDb();
 
     expect($predictor->isReady())->toBeTrue();
 
